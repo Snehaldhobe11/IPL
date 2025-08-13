@@ -8,13 +8,24 @@ public class Team {
 	private String coachName;
 	private String umpiresName;
 	private float nRR;
+	private String shortname;
 	
 	private boolean isQualified;
+	
+
+	@Override
+	public String toString() {
+		return "Team [id=" + id + ", teamName=" + teamName + ", captainName=" + captainName + ", coachName=" + coachName
+				+ ", umpiresName=" + umpiresName + ", nRR=" + nRR + ", shortname=" + shortname + ", isQualified="
+				+ isQualified + "]";
+	}
+
 
 	public int getId() {
 		return id;
 	}
 
+	
 	public void setId(int id) {
 		this.id = id;
 	}
@@ -65,6 +76,14 @@ public class Team {
 
 	public void setQualified(boolean isQualified) {
 		this.isQualified = isQualified;
+	}
+
+	public String getShortname() {
+		return shortname;
+	}
+
+	public void setShortname(String shortname) {
+		this.shortname = shortname;
 	}
 	
 	
