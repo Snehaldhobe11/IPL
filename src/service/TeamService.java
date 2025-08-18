@@ -8,18 +8,21 @@ import repository.TeamRepository;
 public class TeamService {
 	
 	public void selectOption() {
+		
 		Scanner sc = new Scanner(System.in);
-		System.out.println("Welcome to Cricbuzz ");
+		System.out.println("Welcome Cricbuzz Portal");
 		System.out.println("Please select following Option");
-		System.out.println("1.Get  Team All Details-");
-		System.out.println("2.Get Team details short name");
-		 int input = sc.nextInt();
-		 
-		 System.err.println("You have selected Option :" + input);
-		 
-		 switch(input) {
-		 
-		 case 1 :{
+		System.out.println("1.Get Select Team Details");
+		System.out.println("2.Get Details Short Name Team");
+		System.out.println("3.Get Details Team ID");
+		int input = sc.nextInt();
+		System.err.println("You Have Selected Option  is : " + input);
+		
+		
+		switch(input){
+			
+			
+		case 1 :{
 			 System.out.println(TeamRepository.getCSKTeamDetails()); 
 			 System.out.println(TeamRepository.getDCTeamDetails());
 			 System.out.println(TeamRepository.getGTTeamDetails());
@@ -44,6 +47,37 @@ public class TeamService {
 			case 3 : {
 				// for get team details by ID
 				// further logic should not have switch case
+				System.out.println("Please Enter Team ID: ");	
+				int teamId = sc.nextInt();
+				System.err.println("Entered Team Id  is : " +  teamId);
+			
+			if(teamId<=101) {
+				System.out.println(TeamRepository.getMITeamDetails());
+			}
+			if(teamId<=102) {
+				System.out.println(TeamRepository.getDCTeamDetails());
+			}
+			
+			if(teamId<=103) {
+				System.out.println(TeamRepository.getGTTeamDetails());
+			}if(teamId<=104) {
+				System.out.println(TeamRepository.getKKRTeamDetails());
+			}if(teamId<=105) {
+				System.out.println(TeamRepository.getLSGTeamDetails());
+			}if(teamId<=106) {
+				System.out.println(TeamRepository.getMITeamDetails());
+			}if(teamId<=107) {
+				System.out.println(TeamRepository.getMITeamDetails());
+			}if(teamId<=108) {
+				System.out.println(TeamRepository.getMITeamDetails());
+			}
+			if(teamId<=109) {
+				System.out.println(TeamRepository.getMITeamDetails());
+			}
+			else {
+				System.out.println("Invalid Details");
+			}
+			
 			}
 			default:
 				throw new IllegalArgumentException("Unexpected value: " + input);
@@ -97,6 +131,13 @@ public class TeamService {
 				throw new IllegalArgumentException("Unexpected value: " + shortName);
 			}
 		}
+
+	
+	
+		
+		
+	//}
+		
 
 	
 	
@@ -211,8 +252,8 @@ public class TeamService {
 //		System.out.println("nRR: " + teamRR.getnRR());
 //		System.out.println("IsQualified: " + teamRR.isQualified());
 //				
-	//}
-}
+	}
+//}
 
 
 
